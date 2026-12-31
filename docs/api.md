@@ -8,11 +8,14 @@ Every command below is recognised by `lego_cmd()` in `main.py`. Anything else
 prints an error telling you to try `help`.
 
 
-!!! warning "These describe the intended behaviour, not the current behaviour"
-    The commands accept their input as documented. None of them store or retrieve
-    anything: every sort and search prints a fixed placeholder dictionary, and
-    additions are echoed and discarded. See
-    [known issues](internal/known-issues.md).
+Quantities and piece counts must be positive whole numbers. A piece is
+identified by its name and colour. A set is identified by its number, including
+any leading zeroes. Create each entry once, then use the add and remove commands
+to change its quantity. Removing the last item keeps the entry at zero.
+Removing more than you own leaves the quantity unchanged.
+
+Searches match literal, case-insensitive substrings. For example, `brick`
+finds `2x4 Brick`. Results are ordered by name, then by colour or set number.
 
 ## Pieces
 
@@ -22,16 +25,16 @@ prints an error telling you to try `help`.
 |---|---|---|
 | `newcolour` / `newcolor` | Colour name | Creates a new colour. Run this before adding a piece in that colour. |
 | `newpiece` | Piece name, colour, quantity | Creates a new piece. The colour must already exist. |
-| `addpiece` | Piece name, quantity | Adds a quantity of an existing piece. |
-| `removepiece` | Piece name, quantity | Removes a quantity of an existing piece. |
+| `addpiece` | Piece name, colour, quantity | Adds a quantity of an existing piece. |
+| `removepiece` | Piece name, colour, quantity | Removes a quantity of an existing piece. |
 
 </div>
 
 ```text
 LEGO CMD: newpiece
 Name the piece you would like to add: 2x4 Brick
-What is the piece colour (make sure this colour is in the colour database, otherwise add using "newcolour")? Bright Red
-How many of this piece do you have? 12
+Piece colour (create it first with "newcolour"): Bright Red
+How many of that would you like to add? 12
 ```
 
 ### Sorting pieces
@@ -48,7 +51,9 @@ How many of this piece do you have? 12
 
 ```text
 LEGO CMD: sortparts-colour
-What colour would you like to sort by? Bright Red
+Please enter a brick colour: Bright Red
+Piece | Colour | Quantity
+2x4 Brick | Bright Red | 12
 ```
 
 ## Sets
@@ -59,8 +64,8 @@ What colour would you like to sort by? Bright Red
 |---|---|---|
 | `newtheme` | Theme name | Creates a new theme. Run this before adding a set in that theme. |
 | `newset` | Set name, number, theme, piece count, quantity | Creates a new set. |
-| `addset` | Set name, quantity | Adds a quantity of an existing set. |
-| `removeset` | Set name, quantity | Removes a quantity of an existing set. |
+| `addset` | Set number, quantity | Adds a quantity of an existing set. |
+| `removeset` | Set number, quantity | Removes a quantity of an existing set. |
 
 </div>
 
@@ -79,7 +84,7 @@ What colour would you like to sort by? Bright Red
 
 ```text
 LEGO CMD: sortsets-theme
-What theme would you like to sort by? City
+Please enter a set theme: City
 ```
 
 ## Utility

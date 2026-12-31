@@ -38,8 +38,11 @@ and `pytest-cov`, which are needed only to run the test suite.
     run the container interactively — the program reads from stdin:
 
     ```bash
-    docker run -i -t ghcr.io/willtheorangeguy/lego-block-creator:master python main.py
+    docker run -it -v lego-data:/home/app_user/.lego-block-creator ghcr.io/willtheorangeguy/lego-block-creator:master python main.py
     ```
+
+    Reuse the same volume for each run. The container user must have write
+    access to the mounted directory.
 
 === "From source"
 
@@ -90,7 +93,7 @@ Type `help` and press ++enter++ to confirm the command list prints.
 pip uninstall lego-block-creator
 ```
 
-The program writes nothing to disk, so there is no data or configuration left
-behind to remove.
+Uninstalling the package leaves `~/.lego-block-creator/inventory.sqlite3`
+in place. Keep this file to reuse your collection after reinstalling.
 
 {{ support() }}

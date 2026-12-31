@@ -32,8 +32,8 @@ Docker and source installs are covered in [Installation](installation.md).
     LEGO CMD:
     ```
 
-    The prompt reappears after every command. It handles one command per
-    invocation, so run the program again for each step below.
+    The program exits after each command. Start it again for every
+    `LEGO CMD:` prompt below.
 
 2. Add a colour. Every piece must reference a colour that already exists, so
     this comes first.
@@ -48,14 +48,16 @@ Docker and source installs are covered in [Installation](installation.md).
     ```text
     LEGO CMD: newpiece
     Name the piece you would like to add: 2x4 Brick
-    What is the piece colour (make sure this colour is in the colour database, otherwise add using "newcolour")? Bright Red
-    How many of this piece do you have? 12
+    Piece colour (create it first with "newcolour"): Bright Red
+    How many of that would you like to add? 12
     ```
 
 4. List everything you have entered.
 
     ```text
     LEGO CMD: sortparts-all
+    Piece | Colour | Quantity
+    2x4 Brick | Bright Red | 12
     ```
 
 5. Add a theme, then a set that belongs to it.
@@ -66,6 +68,14 @@ Docker and source installs are covered in [Installation](installation.md).
 
     LEGO CMD: newset
     Name the set you would like to add: Fire Station
+    What is the set number for the set you would like to add? 001-2
+    Set theme (create it first with "newtheme"): City
+    How many pieces are there in this set? 120
+    How many of this set would you like to add? 2
+
+    LEGO CMD: sortsets-all
+    Set | Number | Theme | Pieces | Quantity
+    Fire Station | 001-2 | City | 120 | 2
     ```
 
 6. Ask for help at any time to see every command.
@@ -76,13 +86,9 @@ Docker and source installs are covered in [Installation](installation.md).
 
 ## What just happened
 
-Each command prompted you for the values it needed and stored them in memory.
-Colours and themes exist so that pieces and sets can be grouped by them, which
-is why you create those first.
-
-Because nothing is written to disk, closing the program clears the inventory.
-This is a property of the current design, not a misconfiguration — see
-[Architecture](architecture.md#state-and-persistence).
+The program saved your entries to `~/.lego-block-creator/inventory.sqlite3`.
+Try `removepiece` with `2x4 Brick`, `Bright Red` and `1`. Run `sortparts-all`
+again and the quantity should read `11`.
 
 ## Next steps
 

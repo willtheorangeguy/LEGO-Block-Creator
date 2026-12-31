@@ -2,39 +2,22 @@
 
 ## Common questions
 
-???+ question "Where did my inventory go? Nothing was saved."
+???+ question "Where is my inventory saved?"
 
-    Nothing is written to disk. `main.py` contains no file operations at all —
-    every piece, set, colour, and theme is held in memory and disappears when
-    the program exits.
-
-    "Offline" in the project description means it needs no network, not that it
-    stores your data locally. There is no database file to find, and no import
-    or export.
-
-    See [Architecture](architecture.md#state-and-persistence) for what this
-    means when reading the code.
+    Each user has a separate SQLite database in
+    `~/.lego-block-creator/inventory.sqlite3`. On Windows look under
+    `%USERPROFILE%\.lego-block-creator`. Close the program before copying the
+    file for a backup. Versions that only echoed entries left no data to import.
 
 ??? question "Why does the program exit after one command?"
 
-    That is how it works. `lego_cmd()` handles a single command and returns —
-    it does not loop. The console script calls it once, so each run accepts one
-    command and then ends.
-
-    Combined with the answer above, this means a `sortparts-all` in a fresh run
-    has nothing to list: the pieces you added in the previous run are gone.
+    Start it again for the next command. For example, run `sortparts-all`
+    after adding a piece to see its stored quantity.
 
 ??? question "Do I have to create a colour before adding a piece?"
 
-    Yes. `newpiece` asks for a colour and expects it to exist already — the
-    prompt says so:
-
-    ```text
-    What is the piece colour (make sure this colour is in the colour database,
-    otherwise add using "newcolour")?
-    ```
-
-    The same applies to sets: run `newtheme` before `newset`.
+    Yes. Run `newcolour` or `newcolor` first. Likewise, use `newtheme`
+    before adding a set. You can reuse a colour or theme across entries.
 
 ??? question "Is it `newcolour` or `newcolor`?"
 
@@ -91,7 +74,7 @@ container stops.
 **Fix.** Pass `-i -t` and name the script explicitly:
 
 ```bash
-docker run -i -t ghcr.io/willtheorangeguy/lego-block-creator:master python main.py
+docker run -it -v lego-data:/home/app_user/.lego-block-creator ghcr.io/willtheorangeguy/lego-block-creator:master python main.py
 ```
 
 ### `Sorry, that command was not recognized`

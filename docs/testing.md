@@ -4,14 +4,11 @@ The testing infrastructure and practices for LEGO Block Creator.
 
 ## Test suite overview
 
-The project includes a comprehensive test suite that covers all CLI commands and functionality with **100% code coverage**.
-
-### Test statistics
-
-- **Total Tests**: 21
-- **Code Coverage**: 100%
-- **Test Framework**: pytest
-- **Coverage Tool**: pytest-cov
+Tests use temporary home directories so running the suite leaves your
+collection untouched. Prompt tests cover the command interface. Inventory
+tests check saved quantities, duplicate entries, invalid input, searches and
+storage errors. `test_restart` runs separate Python processes and changes the
+working directory before reading back both pieces and sets.
 
 ## Running tests
 

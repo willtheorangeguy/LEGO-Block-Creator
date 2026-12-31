@@ -20,6 +20,12 @@ classifiers = [
     'Topic :: Utilities',
 ]
 
+[project.scripts]
+lego-block-creator = "main:lego_cmd"
+
+[tool.setuptools]
+py-modules = ["main"]
+
 [project.urls]
 "Homepage" = "https://github.com/willtheorangeguy/LEGO-Block-Creator"
 "Bug Tracker" = "https://github.com/willtheorangeguy/LEGO-Block-Creator/Issues"
