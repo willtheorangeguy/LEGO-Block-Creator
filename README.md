@@ -38,9 +38,9 @@
 
 ## Status
 
-**The command surface works; the back end behind it does not.** Adding a piece echoes what you typed and stores it nowhere, and every sort or search prints a fixed placeholder dictionary regardless of input.
-
-Treat the commands below as the intended interface. See [`docs/internal/known-issues.md`](docs/internal/known-issues.md) for exactly what happens today, and [`PLANNING.md`](PLANNING.md) for what is planned.
+Your collection is saved locally in `~/.lego-block-creator/inventory.sqlite3`.
+Each command uses the same SQLite file, even when you start the program in a different directory.
+For the first piece, run `newcolour` to register its colour. For the first set, run `newtheme`.
 
 ## Key Features
 
@@ -67,9 +67,12 @@ The program takes **one command per run**: start it, type a command, answer its 
 ```
 LEGO CMD: newpiece
 Name the piece you would like to add: 2x4 Brick
+Piece colour (create it first with "newcolour"): Bright Red
+How many of that would you like to add? 12
+Created piece: 2x4 Brick | Bright Red | 12
 ```
 
-`help` lists every command. The full reference is in [Commands](https://williamvdg.me/LEGO-Block-Creator/api/).
+Run `sortparts-all` on the next launch to check the saved quantity. `help` lists every command. The full reference is in [Commands](https://williamvdg.me/LEGO-Block-Creator/api/).
 
 ## Documentation
 

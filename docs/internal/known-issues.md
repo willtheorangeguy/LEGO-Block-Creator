@@ -1,34 +1,7 @@
 # Known Issues — LEGO-Block-Creator
 
-Concrete defects and gaps found while writing this repository's documentation in
-August 2026. **Nothing here was changed** — each one needs a code, configuration, or
-licensing decision rather than a documentation one.
-
-Ordered by severity. See [`docs/roadmap.md`](../roadmap.md) for the narrative version,
-which also covers deliberate non-goals.
-
-
-**2 open:** 1 high, 1 low.
-
-## 1. The CLI stores nothing and every search returns a fixed placeholder dictionary
-
-**Severity:** High  
-**Where:** `main.py` -> `lego_cmd`
-
-**What:** There is no data structure holding pieces or sets anywhere in the program -- no file, no database, and no in-memory collection. `newpiece` reads four inputs into module globals and prints a confirmation; nothing is appended to anything. Every sort and search command builds a dictionary of **literal placeholder strings** and prints it. Verified by running it:
-
-    $ printf 'sortparts-name\n2x4 Brick\n' | python main.py
-    The following results were found for this search keyword: "2x4 Brick",
-     {'piecename': 'piecenamescontainingINPUTsearch',
-      'piececolour': 'piecescolour', 'piececount': 'numofpieces'}
-
-That output is identical whatever you enter, and identical whether or not you added anything first.
-
-**Why it matters:** The package is published to PyPI as `lego-block-creator`, ships a Docker image, and carries over 1,500 lines of documentation describing it as offline inventory tracking. What exists is a command surface over an unimplemented back end. The failure is quiet in the worst way: `newpiece` prints 'A new piece has been created named: "2x4 Brick"...', which reads exactly like success, and the search output is a dictionary that looks like a result until you notice the values are the names of the variables that should have produced them. Someone cataloguing a collection could enter a great deal before realising none of it went anywhere.
-
-The documentation was closer than most -- `docs/index.md` warned that nothing is saved to disk -- but it described the state as in-memory-until-exit, which is more generous than the truth, and it listed sorting and searching among the working features.
-
-**Suggested fix:** Owner's decision on scope. The minimum is honest labelling, done in this pass: `index.md` and `api.md` now say the commands are an intended interface rather than working behaviour. Implementing it means a collection held in `lego_cmd`'s scope (or a module-level store), the sort commands filtering it, and -- given the tool's purpose -- somewhere to persist it between runs, since the CLI handles one command per invocation and exits.
+The inventory persistence issue tracked in [#2](https://github.com/willtheorangeguy/LEGO-Block-Creator/issues/2)
+is covered by `test_restart` in `tests/test_main.py`.
 
 ## 2. The copyright command names a company that is not the copyright holder
 

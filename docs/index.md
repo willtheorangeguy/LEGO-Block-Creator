@@ -5,20 +5,9 @@ presents an interactive prompt for adding pieces and sets and for sorting and
 searching them by name, colour, set number, or theme. It runs entirely offline
 and needs nothing beyond Python itself.
 
-!!! danger "The commands do not yet store or retrieve anything"
-    This is a working command surface over an unimplemented back end. Adding a
-    piece echoes back what you typed and stores it nowhere — not on disk, and
-    not in memory. Every sort or search command prints the same fixed
-    placeholder dictionary regardless of what you enter:
-
-    ```
-    {'piecename': 'piecenamescontainingINPUTsearch',
-     'piececolour': 'piecescolour', 'piececount': 'numofpieces'}
-    ```
-
-    Treat the command list below as the intended interface rather than as
-    behaviour you can rely on. See
-    [known issues](internal/known-issues.md).
+Each command reads or updates the same local SQLite file,
+`~/.lego-block-creator/inventory.sqlite3`. For a first collection, follow
+[Getting started](getting-started.md).
 
 ## Key features
 
